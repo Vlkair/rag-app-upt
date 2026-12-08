@@ -4,13 +4,13 @@ import streamlit as st
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
-from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGenerativeAI
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 st.set_page_config(page_title="Asistente RAG - UPT", page_icon="🤖")
 st.title("🤖 Asistente RAG sobre Documentos PDF")
 st.caption("Retrieval-Augmented Generation con LangChain, FAISS y Gemini")
 
-# Barra lateral para subir el PDF
 with st.sidebar:
     st.header("1. Cargar Documento")
     archivo_pdf = st.file_uploader("Sube un archivo PDF", type=["pdf"])
@@ -29,13 +29,12 @@ if procesar and archivo_pdf is not None:
         splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
         chunks = splitter.split_documents(docs)
 
-        embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+        embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
         st.session_state["vector_store"] = FAISS.from_documents(chunks, embeddings)
         st.sidebar.success(f"✅ Listo ({len(chunks)} fragmentos indexados)")
 elif procesar:
     st.sidebar.warning("⚠️ Selecciona un PDF primero.")
 
-# Área principal de consultas
 st.header("2. Haz preguntas al documento")
 pregunta = st.text_input("Escribe tu consulta:", placeholder="Ej: ¿Cuáles son las conclusiones principales?")
 
