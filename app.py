@@ -48,7 +48,7 @@ if st.button("Consultar"):
             docs_relevantes = st.session_state["vector_store"].similarity_search(pregunta, k=3)
             contexto = "\n\n".join([d.page_content for d in docs_relevantes])
 
-            llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.2)
+            llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.2)
             prompt = (
                 "Responde la pregunta basándote únicamente en el siguiente contexto. "
                 "Si la respuesta no está en el contexto, indica que no tienes esa información.\n\n"
