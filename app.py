@@ -5,7 +5,7 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 
 st.set_page_config(page_title="Asistente RAG - UPT", page_icon="🤖")
 st.title("🤖 Asistente RAG sobre Documentos PDF")
@@ -48,7 +48,7 @@ if st.button("Consultar"):
             docs_relevantes = st.session_state["vector_store"].similarity_search(pregunta, k=3)
             contexto = "\n\n".join([d.page_content for d in docs_relevantes])
 
-            llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.2)
+            llm = llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0.2)
             prompt = (
                 "Responde la pregunta basándote únicamente en el siguiente contexto. "
                 "Si la respuesta no está en el contexto, indica que no tienes esa información.\n\n"
