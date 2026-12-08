@@ -56,4 +56,5 @@ if st.button("Consultar"):
             )
             respuesta = llm.invoke(prompt)
             st.markdown("### Respuesta:")
-            st.write(respuesta.content)
+            texto = respuesta.content[0]["text"] if isinstance(respuesta.content, list) else respuesta.content
+            st.write(texto)
